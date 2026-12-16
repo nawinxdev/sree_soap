@@ -56,6 +56,7 @@ Welcome to your code-understanding vault for **Sree Soap Shop**! Every time we b
 - [[Task 2.2 - Users Auth and Address Models]] — `Role`, `User`, `RefreshToken`, `Address` tables
 - [[Task 2.3 - Catalog Models]] — `Category`, `Product` (soap fields, `Decimal`, `version`), `ProductImage`
 - [[Task 2.4 - Cart Order and Payment Models]] — `Cart`, `CartItem`, `Order` (snapshots), `OrderItem`, `Payment`
+- [[Task 2.5 - Database Seeding]] — `prisma/seed.ts` (idempotent `upsert` for 1 Admin, 4 categories, 10 soaps)
 
 ### 03 — Auth & Users
 - *(Pending)*

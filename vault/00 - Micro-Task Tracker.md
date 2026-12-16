@@ -32,7 +32,7 @@ Back to [[00 - Home]] | Visual map: [[Architecture Map.canvas]]
 - [x] **Task 2.2**: Define `User`, `RefreshToken`, and `Address` models + generate client — [[Task 2.2 - Users Auth and Address Models]]
 - [x] **Task 2.3**: Define `Category`, `Product`, and `ProductImage` models + generate client — [[Task 2.3 - Catalog Models]]
 - [x] **Task 2.4**: Define `Cart`, `CartItem`, `Order`, `OrderItem`, and `Payment` models + generate client — [[Task 2.4 - Cart Order and Payment Models]]
-- [ ] **Task 2.5**: Write `prisma/seed.ts` (1 Admin, 4 categories, 10 handmade soaps) and run seed
+- [x] **Task 2.5**: Write `prisma/seed.ts` (1 Admin, 4 categories, 10 handmade soaps) — [[Task 2.5 - Database Seeding]] *(run `npx prisma migrate dev --name init` & `npm run prisma:seed` once Supabase URLs are in `.env`)*
 
 ## Phase 3: Auth, Profile & Addresses
 - [ ] **Task 3.1**: Password hashing (`password.ts`) and JWT utilities (`jwt.ts`)
