@@ -13,6 +13,33 @@ enum Role {
   ADMIN
 }
 
+enum PaymentMethod {
+  ONLINE
+  COD
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
+enum OrderStatus {
+  PLACED
+  CONFIRMED
+  PACKED
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+enum PaymentProviderType {
+  MOCK
+  RAZORPAY
+  STRIPE
+}
+
 model User {
   id           String         @id @default(uuid()) @db.Uuid
   name         String         @db.VarChar(120)
@@ -25,6 +52,8 @@ model User {
 
   refreshTokens RefreshToken[]
   addresses     Address[]
+  cart          Cart?
+  orders        Order[]
 
   @@index([email])
   @@map("users")
@@ -96,8 +125,10 @@ model Product {
   createdAt   DateTime       @default(now()) @map("created_at")
   updatedAt   DateTime       @updatedAt @map("updated_at")
 
-  category Category       @relation(fields: [categoryId], references: [id], onDelete: Restrict)
-  images   ProductImage[]
+  category   Category       @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  images     ProductImage[]
+  cartItems  CartItem[]
+  orderItems OrderItem[]
 
   @@index([slug])
   @@index([categoryId])
@@ -118,4 +149,89 @@ model ProductImage {
 
   @@index([productId])
   @@map("product_images")
+}
+
+model Cart {
+  id        String     @id @default(uuid()) @db.Uuid
+  userId    String     @unique @map("user_id") @db.Uuid
+  updatedAt DateTime   @updatedAt @map("updated_at")
+
+  user  User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items CartItem[]
+
+  @@map("carts")
+}
+
+model CartItem {
+  id        String   @id @default(uuid()) @db.Uuid
+  cartId    String   @map("cart_id") @db.Uuid
+  productId String   @map("product_id") @db.Uuid
+  quantity  Int
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  cart    Cart    @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+
+  @@unique([cartId, productId])
+  @@index([cartId])
+  @@map("cart_items")
+}
+
+model Order {
+  id              String        @id @default(uuid()) @db.Uuid
+  orderNumber     String        @unique @map("order_number") @db.VarChar(32)
+  userId          String        @map("user_id") @db.Uuid
+  addressSnapshot Json          @map("address_snapshot")
+  subtotal        Decimal       @db.Decimal(10, 2)
+  shippingFee     Decimal       @map("shipping_fee") @db.Decimal(10, 2)
+  totalAmount     Decimal       @map("total_amount") @db.Decimal(10, 2)
+  paymentMethod   PaymentMethod @map("payment_method")
+  paymentStatus   PaymentStatus @default(PENDING) @map("payment_status")
+  orderStatus     OrderStatus   @default(PLACED) @map("order_status")
+  createdAt       DateTime      @default(now()) @map("created_at")
+  updatedAt       DateTime      @updatedAt @map("updated_at")
+
+  user     User        @relation(fields: [userId], references: [id], onDelete: Restrict)
+  items    OrderItem[]
+  payments Payment[]
+
+  @@index([userId, createdAt])
+  @@index([orderStatus])
+  @@map("orders")
+}
+
+model OrderItem {
+  id                  String  @id @default(uuid()) @db.Uuid
+  orderId             String  @map("order_id") @db.Uuid
+  productId           String  @map("product_id") @db.Uuid
+  productNameSnapshot String  @map("product_name_snapshot") @db.VarChar(160)
+  productSlugSnapshot String  @map("product_slug_snapshot") @db.VarChar(180)
+  unitPriceSnapshot   Decimal @map("unit_price_snapshot") @db.Decimal(10, 2)
+  quantity            Int
+
+  order   Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+
+  @@index([orderId])
+  @@index([productId])
+  @@map("order_items")
+}
+
+model Payment {
+  id                String              @id @default(uuid()) @db.Uuid
+  orderId           String              @map("order_id") @db.Uuid
+  provider          PaymentProviderType
+  providerOrderId   String              @unique @map("provider_order_id") @db.VarChar(120)
+  providerPaymentId String?             @map("provider_payment_id") @db.VarChar(120)
+  signature         String?             @db.Text
+  amount            Decimal             @db.Decimal(10, 2)
+  status            PaymentStatus       @default(PENDING)
+  createdAt         DateTime            @default(now()) @map("created_at")
+  updatedAt         DateTime            @updatedAt @map("updated_at")
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+  @@map("payments")
 }

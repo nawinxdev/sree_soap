@@ -55,6 +55,7 @@ Welcome to your code-understanding vault for **Sree Soap Shop**! Every time we b
 - [[Task 2.1 - Prisma and Supabase Connection]] — `prisma/schema.prisma`, `src/config/prisma.ts`, Supabase pooled vs direct URLs
 - [[Task 2.2 - Users Auth and Address Models]] — `Role`, `User`, `RefreshToken`, `Address` tables
 - [[Task 2.3 - Catalog Models]] — `Category`, `Product` (soap fields, `Decimal`, `version`), `ProductImage`
+- [[Task 2.4 - Cart Order and Payment Models]] — `Cart`, `CartItem`, `Order` (snapshots), `OrderItem`, `Payment`
 
 ### 03 — Auth & Users
 - *(Pending)*

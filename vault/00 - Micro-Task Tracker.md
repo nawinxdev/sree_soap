@@ -31,7 +31,7 @@ Back to [[00 - Home]] | Visual map: [[Architecture Map.canvas]]
 - [x] **Task 2.1**: Initialize Prisma, connect Supabase (`DATABASE_URL` + `DIRECT_URL`), and create `src/config/prisma.ts` — [[Task 2.1 - Prisma and Supabase Connection]]
 - [x] **Task 2.2**: Define `User`, `RefreshToken`, and `Address` models + generate client — [[Task 2.2 - Users Auth and Address Models]]
 - [x] **Task 2.3**: Define `Category`, `Product`, and `ProductImage` models + generate client — [[Task 2.3 - Catalog Models]]
-- [ ] **Task 2.4**: Define `Cart`, `CartItem`, `Order`, `OrderItem`, and `Payment` models + migrate
+- [x] **Task 2.4**: Define `Cart`, `CartItem`, `Order`, `OrderItem`, and `Payment` models + generate client — [[Task 2.4 - Cart Order and Payment Models]]
 - [ ] **Task 2.5**: Write `prisma/seed.ts` (1 Admin, 4 categories, 10 handmade soaps) and run seed
 
 ## Phase 3: Auth, Profile & Addresses
