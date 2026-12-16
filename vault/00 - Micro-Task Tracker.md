@@ -22,7 +22,7 @@ Back to [[00 - Home]] | Visual map: [[Architecture Map.canvas]]
 ## Phase 1: Project Bootstrap & Core Express Setup
 - [x] **Task 1.1**: Initialize `package.json`, TypeScript (`tsconfig.json`), `.gitignore`, and `.env.example` — [[Task 1.1 - Project Bootstrap]]
 - [x] **Task 1.2**: Create Zod-validated environment loader (`src/config/env.ts`) — [[Task 1.2 - Env Config Loader]]
-- [ ] **Task 1.3**: Create minimal Express app (`src/app.ts`), server entry (`src/server.ts`), and `GET /api/health`
+- [x] **Task 1.3**: Create minimal Express app (`src/app.ts`), server entry (`src/server.ts`), and `GET /api/health` — [[Task 1.3 - Express App and Health Check]]
 - [ ] **Task 1.4**: Add custom `AppError` classes and global error-handling middleware (`error-handler.ts`)
 - [ ] **Task 1.5**: Add generic Zod request validation middleware (`validate.ts`)
 - [ ] **Task 1.6**: Wire up `@asteasolutions/zod-to-openapi` + Swagger UI at `/api/docs`

@@ -83,7 +83,7 @@
       "type": "group",
       "x": 920,
       "y": 340,
-      "width": 840,
+      "width": 1260,
       "height": 320,
       "label": "01 - Setup & Core",
       "color": "4"
@@ -105,6 +105,15 @@
       "width": 360,
       "height": 250,
       "file": "01 - Setup & Core/Task 1.2 - Env Config Loader.md"
+    },
+    {
+      "id": "a1b2c3d4e5f60012",
+      "type": "file",
+      "x": 1790,
+      "y": 380,
+      "width": 360,
+      "height": 250,
+      "file": "01 - Setup & Core/Task 1.3 - Express App and Health Check.md"
     }
   ],
   "edges": [
@@ -161,6 +170,15 @@
       "toSide": "left",
       "toEnd": "arrow",
       "label": "loads .env"
+    },
+    {
+      "id": "e1b2c3d4e5f60007",
+      "fromNode": "a1b2c3d4e5f60011",
+      "fromSide": "right",
+      "toNode": "a1b2c3d4e5f60012",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "configures app"
     }
   ]
 }

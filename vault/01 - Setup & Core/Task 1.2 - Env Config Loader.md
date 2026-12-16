@@ -59,6 +59,14 @@ flowchart LR
 > [!tip] Rule for the rest of the project
 > Never read `process.env` directly inside controllers or services — always `import { env } from '../config/env'`.
 
+> [!warning] Priority Order (Why `.default()` didn't override `.env`)
+> Values are resolved in this order:
+> 1. **OS / Shell environment** (highest priority)
+> 2. **`.env` file** (`PORT=5000`)
+> 3. **Zod `.default(...)`** in `env.ts` (fallback *only* when the variable is missing/`undefined`)
+>
+> Also, `tsx watch` watches `.ts` files, not `.env` — so after editing `.env`, restart `npm run dev` (`Ctrl+C` -> `npm run dev`).
+
 ---
 
 ## 5. Connected Next Step

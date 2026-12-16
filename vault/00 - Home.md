@@ -46,6 +46,7 @@ Welcome to your code-understanding vault for **Sree Soap Shop**! Every time we b
 ### 01 — Setup & Core
 - [[Task 1.1 - Project Bootstrap]] — `package.json`, `tsconfig.json`, `.gitignore`, `.env.example`
 - [[Task 1.2 - Env Config Loader]] — `src/config/env.ts` (Zod fail-fast validation)
+- [[Task 1.3 - Express App and Health Check]] — `src/app.ts`, `src/server.ts`, `GET /api/health`
 
 ### 02 — Database & Prisma
 - *(Pending)*

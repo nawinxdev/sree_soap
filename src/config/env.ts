@@ -4,7 +4,7 @@ import { z } from 'zod';
 const envSchema = z.object({
   // Server
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
-  PORT: z.coerce.number().int().positive().default(4000),
+  PORT: z.coerce.number().int().positive().default(5000),
   CORS_ORIGIN: z.string().min(1).default('http://localhost:3000'),
 
   // Database (required starting in Phase 2 when Prisma connects to Supabase)
