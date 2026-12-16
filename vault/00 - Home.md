@@ -47,9 +47,14 @@ Welcome to your code-understanding vault for **Sree Soap Shop**! Every time we b
 - [[Task 1.1 - Project Bootstrap]] — `package.json`, `tsconfig.json`, `.gitignore`, `.env.example`
 - [[Task 1.2 - Env Config Loader]] — `src/config/env.ts` (Zod fail-fast validation)
 - [[Task 1.3 - Express App and Health Check]] — `src/app.ts`, `src/server.ts`, `GET /api/health`
+- [[Task 1.4 - Global Error Handling]] — `AppError` classes, `notFoundHandler`, `errorHandler`
+- [[Task 1.5 - Request Validation Middleware]] — `validate.ts` + `express.d.ts` (Express 5 safe)
+- [[Task 1.6 - OpenAPI and Swagger UI]] — `swagger.ts`, `/api/docs`, `/api/docs.json`
 
 ### 02 — Database & Prisma
-- *(Pending)*
+- [[Task 2.1 - Prisma and Supabase Connection]] — `prisma/schema.prisma`, `src/config/prisma.ts`, Supabase pooled vs direct URLs
+- [[Task 2.2 - Users Auth and Address Models]] — `Role`, `User`, `RefreshToken`, `Address` tables
+- [[Task 2.3 - Catalog Models]] — `Category`, `Product` (soap fields, `Decimal`, `version`), `ProductImage`
 
 ### 03 — Auth & Users
 - *(Pending)*

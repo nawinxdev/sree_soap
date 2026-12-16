@@ -23,14 +23,14 @@ Back to [[00 - Home]] | Visual map: [[Architecture Map.canvas]]
 - [x] **Task 1.1**: Initialize `package.json`, TypeScript (`tsconfig.json`), `.gitignore`, and `.env.example` — [[Task 1.1 - Project Bootstrap]]
 - [x] **Task 1.2**: Create Zod-validated environment loader (`src/config/env.ts`) — [[Task 1.2 - Env Config Loader]]
 - [x] **Task 1.3**: Create minimal Express app (`src/app.ts`), server entry (`src/server.ts`), and `GET /api/health` — [[Task 1.3 - Express App and Health Check]]
-- [ ] **Task 1.4**: Add custom `AppError` classes and global error-handling middleware (`error-handler.ts`)
-- [ ] **Task 1.5**: Add generic Zod request validation middleware (`validate.ts`)
-- [ ] **Task 1.6**: Wire up `@asteasolutions/zod-to-openapi` + Swagger UI at `/api/docs`
+- [x] **Task 1.4**: Add custom `AppError` classes and global error-handling middleware (`error-handler.ts`) — [[Task 1.4 - Global Error Handling]]
+- [x] **Task 1.5**: Add generic Zod request validation middleware (`validate.ts`) — [[Task 1.5 - Request Validation Middleware]]
+- [x] **Task 1.6**: Wire up `@asteasolutions/zod-to-openapi` + Swagger UI at `/api/docs` — [[Task 1.6 - OpenAPI and Swagger UI]]
 
 ## Phase 2: Database (Supabase + Prisma)
-- [ ] **Task 2.1**: Initialize Prisma, connect Supabase (`DATABASE_URL` + `DIRECT_URL`), and create `src/config/prisma.ts`
-- [ ] **Task 2.2**: Define `User`, `RefreshToken`, and `Address` models + run first migration
-- [ ] **Task 2.3**: Define `Category`, `Product`, and `ProductImage` models + migrate
+- [x] **Task 2.1**: Initialize Prisma, connect Supabase (`DATABASE_URL` + `DIRECT_URL`), and create `src/config/prisma.ts` — [[Task 2.1 - Prisma and Supabase Connection]]
+- [x] **Task 2.2**: Define `User`, `RefreshToken`, and `Address` models + generate client — [[Task 2.2 - Users Auth and Address Models]]
+- [x] **Task 2.3**: Define `Category`, `Product`, and `ProductImage` models + generate client — [[Task 2.3 - Catalog Models]]
 - [ ] **Task 2.4**: Define `Cart`, `CartItem`, `Order`, `OrderItem`, and `Payment` models + migrate
 - [ ] **Task 2.5**: Write `prisma/seed.ts` (1 Admin, 4 categories, 10 handmade soaps) and run seed
 
