@@ -5,6 +5,7 @@ import swaggerUi from 'swagger-ui-express';
 import { errorHandler, notFoundHandler } from './common/errors/error-handler';
 import { env } from './config/env';
 import { buildOpenApiDocument } from './config/swagger';
+import { authRouter } from './modules/auth/auth.routes';
 
 export const app = express();
 
@@ -18,13 +19,6 @@ app.use(
 );
 app.use(express.json({ limit: '1mb' }));
 
-// OpenAPI JSON & interactive Swagger UI
-const openApiSpec = buildOpenApiDocument();
-app.get('/api/docs.json', (_req: Request, res: Response) => {
-  res.status(200).json(openApiSpec);
-});
-app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(openApiSpec));
-
 // Health check endpoint
 app.get('/api/health', (_req: Request, res: Response) => {
   res.status(200).json({
@@ -35,6 +29,16 @@ app.get('/api/health', (_req: Request, res: Response) => {
     },
   });
 });
+
+// Feature routers
+app.use('/api/auth', authRouter);
+
+// OpenAPI JSON & interactive Swagger UI (built after routers register their schemas)
+const openApiSpec = buildOpenApiDocument();
+app.get('/api/docs.json', (_req: Request, res: Response) => {
+  res.status(200).json(openApiSpec);
+});
+app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(openApiSpec));
 
 // 404 & global error handling (must always stay LAST)
 app.use(notFoundHandler);

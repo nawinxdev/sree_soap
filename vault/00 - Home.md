@@ -60,6 +60,7 @@ Welcome to your code-understanding vault for **Sree Soap Shop**! Every time we b
 
 ### 03 — Auth & Users
 - [[Task 3.1 - Password and JWT Utilities]] — `password.ts` (bcrypt) & `jwt.ts` (separate access/refresh secrets, `jti`, SHA-256)
+- [[Task 3.2 - Register and Login]] — `POST /api/auth/register` & `POST /api/auth/login` (first full module slice + rate limiting)
 
 ### 04 — Catalog & Storage
 - *(Pending)*

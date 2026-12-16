@@ -36,7 +36,7 @@ Back to [[00 - Home]] | Visual map: [[Architecture Map.canvas]]
 
 ## Phase 3: Auth, Profile & Addresses
 - [x] **Task 3.1**: Password hashing (`password.ts`) and JWT utilities (`jwt.ts`) — [[Task 3.1 - Password and JWT Utilities]]
-- [ ] **Task 3.2**: `POST /api/auth/register` and `POST /api/auth/login`
+- [x] **Task 3.2**: `POST /api/auth/register` and `POST /api/auth/login` — [[Task 3.2 - Register and Login]]
 - [ ] **Task 3.3**: `POST /api/auth/refresh` (rotation + reuse detection) and `POST /api/auth/logout`
 - [ ] **Task 3.4**: `authenticate` and `authorize('ADMIN')` middlewares + `GET/PATCH /api/users/me`
 - [ ] **Task 3.5**: Customer saved addresses CRUD (`/api/users/me/addresses`)
