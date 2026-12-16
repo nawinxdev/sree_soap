@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Compiled output
+dist/
+
+# Environment secrets (NEVER commit .env)
+.env
+.env.local
+.env.*.local
+
+# Logs & coverage
+*.log
+npm-debug.log*
+coverage/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+
+# Obsidian local workspace state (keep notes & canvas in git, ignore UI layout)
+vault/.obsidian/workspace.json
+vault/.obsidian/workspace-mobile.json
