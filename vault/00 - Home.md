@@ -59,7 +59,7 @@ Welcome to your code-understanding vault for **Sree Soap Shop**! Every time we b
 - [[Task 2.5 - Database Seeding]] — `prisma/seed.ts` (idempotent `upsert` for 1 Admin, 4 categories, 10 soaps)
 
 ### 03 — Auth & Users
-- *(Pending)*
+- [[Task 3.1 - Password and JWT Utilities]] — `password.ts` (bcrypt) & `jwt.ts` (separate access/refresh secrets, `jti`, SHA-256)
 
 ### 04 — Catalog & Storage
 - *(Pending)*
